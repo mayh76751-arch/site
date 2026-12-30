@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الزينة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#2b0a12;color:#fff;text-align:center}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.box{position:relative;z-index:2;max-width:500px;margin:auto;padding:15px}
+.banner{width:100%;border-radius:15px;border:1px solid #ff2e4d;margin:8px 0;min-height:120px;background:#3a0a14}
+.opts{display:flex;gap:10px;justify-content:center}
+.opt{border:2px solid #333;background:#220a10;padding:8px;border-radius:15px;cursor:pointer;width:140px}
+.opt img{width:100%;height:115px;object-fit:contain}
+.opt.selected{border-color:#ff2e4d;background:#ff2e4d}
+.btn{padding:13px;width:48%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px;border:none}
+.n{background:#ff2e4d;color:#fff}
+.b{background:#333;color:#fff}
+</style>
+</head>
+<body>
+<img src="bg-butterflies-gold.jpg" class="bg" onerror="this.style.display='none'">
+<div class="box">
+<div style="position:relative">
+<img src="decoration-choose.jpg" class="banner" onerror="this.style.display='none'">
+<img src="butterfly-banner.jpg" style="position:absolute;top:-20px;right:-5px;width:60px;z-index:3" onerror="this.style.display='none'">
+</div>
+<div class="opts">
+<div class="opt" onclick="sel(this,'butterfly-white.jpg')"><img src="butterfly-white.jpg"></div>
+<div class="opt" onclick="sel(this,'butterfly-blue.jpg')"><img src="butterfly-blue.jpg"></div>
+<div class="opt" onclick="sel(this,'butterfly-pink.jpg')"><img src="butterfly-pink.jpg"></div>
+</div>
+<br>
+<button class="btn b" onclick="location.href='bg.html'">⬅️ السابق</button>
+<button class="btn n" onclick="next()">التالي ➡️</button>
+</div>
+<script>
+let dec='butterfly-pink.jpg';
+function sel(el,x){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');dec=x}
+function next(){localStorage.setItem('dec',dec);location.href='letter.html'}
+</script>
+</body>
+</html>
