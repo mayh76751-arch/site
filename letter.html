@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرسالة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#2b0a12;color:#fff;text-align:center}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.box{position:relative;z-index:2;max-width:500px;margin:auto;padding:15px}
+.banner{width:100%;border-radius:15px;border:1px solid #ff2e4d;margin:8px 0;min-height:120px;background:#3a0a14}
+.card{background:#1a0a0e;border:2px solid #ff2e4d;border-radius:20px;padding:16px}
+textarea{width:100%;background:#220a10;border:2px solid #333;color:#fff;padding:12px;border-radius:12px;min-height:110px;font-size:16px;line-height:1.8}
+.del{background:transparent;color:#ffb3c1;border:1px solid #ff2e4d;padding:8px 14px;border-radius:10px;cursor:pointer;margin-top:8px}
+.btn{padding:13px;width:48%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px;border:none}
+.n{background:#ff2e4d;color:#fff}
+.b{background:#333;color:#fff}
+</style>
+</head>
+<body>
+<img src="bg-butterflies-gold.jpg" class="bg" onerror="this.style.display='none'">
+<div class="box">
+<div style="position:relative">
+<img src="banner-write-letter.jpg" class="banner" onerror="this.style.display='none'">
+<img src="butterfly-banner.jpg" style="position:absolute;top:-20px;right:-5px;width:60px;z-index:3" onerror="this.style.display='none'">
+</div>
+<div class="card">
+<textarea id="msg">وحشتني أوي. انت أجمل حاجة حصلتلي ❤️</textarea>
+<br>
+<button class="del" onclick="clearMsg()">🗑️ امسحها واكتب غيرها</button>
+</div>
+<br>
+<button class="btn b" onclick="location.href='decoration.html'">⬅️ السابق</button>
+<button class="btn n" onclick="next()">التالي ➡️</button>
+</div>
+<script>
+function clearMsg(){document.getElementById('msg').value='';document.getElementById('msg').focus()}
+function next(){localStorage.setItem('letter',document.getElementById('msg').value);location.href='phrase.html'}
+</script>
+</body>
+</html>

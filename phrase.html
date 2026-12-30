@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأغنية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#2b0a12;color:#fff;text-align:center}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.box{position:relative;z-index:2;max-width:500px;margin:auto;padding:15px}
+.banner{width:100%;border-radius:15px;border:1px solid #ff2e4d;min-height:120px;background:#3a0a14}
+.card{background:#1a0a0e;border:2px solid #ff2e4d;border-radius:20px;padding:16px}
+.upload{border:2px dashed #ff2e4d;padding:14px;border-radius:15px;display:block;color:#ffb3c1;cursor:pointer}
+input{display:none}
+.btn{padding:13px;width:48%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px;border:none}
+.n{background:#ff2e4d;color:#fff}
+.b{background:#333;color:#fff}
+</style>
+</head>
+<body>
+<img src="bg-butterflies-gold.jpg" class="bg" onerror="this.style.display='none'">
+<div class="box">
+<div class="card">
+<div style="position:relative">
+<img src="banner-song.jpg" class="banner" onerror="this.style.display='none'">
+<img src="butterfly-banner.jpg" style="position:absolute;top:-20px;right:-5px;width:60px;z-index:3" onerror="this.style.display='none'">
+</div> 
+<label class="upload" for="f"> upload there</label>
+<input type="file" id="f" accept="audio/*" onchange="show(this)">
+<div id="name" style="color:#ff2e4d;font-size:13px;margin-top:8px"></div>
+</div>
+<button class="btn b" onclick="location.href='phrase.html'">⬅️ السابق</button>
+<button class="btn n" onclick="location.href='code.html'">التالي ➡️</button>
+</div>
+<script>
+function show(i){let f=i.files[0];if(!f)return;document.getElementById('name').innerText='🎵 '+f.name;localStorage.setItem('songName',f.name)}
+</script>
+</body>
+</html>
